@@ -42,8 +42,9 @@ interface GlowOptions {
   scale?: number // Canvas scale factor (default: 1.08)
   downscale?: number // Frame sampling scale 0.01-0.5 (default: 0.08)
   updateInterval?: number // Update interval in ms (default: 900)
-  blendOld?: number // Old frame blend weight (default: 0.85)
-  blendNew?: number // New frame blend weight (default: 0.15)
+  blendOld?: number // Old frame blend weight (default: 0.85, ignored if responsiveness is set)
+  blendNew?: number // New frame blend weight (default: 0.15, ignored if responsiveness is set)
+  responsiveness?: number // Simplified blending control 0.0-1.0 (default: undefined). Higher = more responsive. Overrides blendOld/blendNew when set.
 }
 ```
 
@@ -146,8 +147,8 @@ The glow canvas is automatically:
 
 - Updates are throttled based on `updateInterval` option
 - Frame sampling is downscaled based on `downscale` option
-- Animation automatically pauses when video is paused
-- Updates only occur when video is playing
+- Animation automatically pauses when video is paused or scrolls out of view (uses IntersectionObserver)
+- Updates only occur when video is playing and visible
 
 ## Error Handling
 

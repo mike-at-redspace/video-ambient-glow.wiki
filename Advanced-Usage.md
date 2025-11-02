@@ -8,7 +8,7 @@ The three main performance parameters are:
 
 1. **`downscale`** - Biggest impact on CPU usage
 2. **`updateInterval`** - Controls update frequency
-3. **`blendOld`/`blendNew`** - Affects transition smoothness
+3. **`responsiveness`** (or `blendOld`/`blendNew`) - Affects transition smoothness
 
 ### Performance Profiles
 
@@ -18,8 +18,7 @@ The three main performance parameters are:
 const glow = new AmbientGlow(video, {
   downscale: 0.04, // Low resolution sampling
   updateInterval: 1500, // Update every 1.5 seconds
-  blendOld: 0.9, // Very smooth transitions
-  blendNew: 0.1,
+  responsiveness: 0.1, // Very smooth transitions (equivalent to blendOld: 0.9, blendNew: 0.1)
   blur: 70 // Slightly reduced blur
 })
 ```
@@ -33,8 +32,7 @@ const glow = new AmbientGlow(video, {
 const glow = new AmbientGlow(video, {
   downscale: 0.15, // Higher resolution sampling
   updateInterval: 500, // Update every 500ms
-  blendOld: 0.7, // More reactive transitions
-  blendNew: 0.3,
+  responsiveness: 0.3, // More reactive transitions (equivalent to blendOld: 0.7, blendNew: 0.3)
   blur: 120
 })
 ```
@@ -56,13 +54,13 @@ function createAdaptiveGlow(video: HTMLVideoElement) {
     low: {
       downscale: 0.04,
       updateInterval: 1500,
-      blendOld: 0.9,
+      responsiveness: 0.1, // Smooth transitions for lower CPU usage
       blur: 70
     },
     high: {
       downscale: 0.15,
       updateInterval: 500,
-      blendOld: 0.7,
+      responsiveness: 0.3, // More reactive transitions for better quality
       blur: 120
     }
   }
@@ -303,7 +301,7 @@ function setupVideoWithSources(video: HTMLVideoElement, sources: string[]) {
 
 ## Viewport and Resize Handling
 
-The glow automatically handles viewport changes, but you can customize behavior:
+The glow automatically handles viewport changes and pauses when scrolled out of view (using IntersectionObserver), but you can customize behavior:
 
 ```typescript
 const video = document.querySelector('video')

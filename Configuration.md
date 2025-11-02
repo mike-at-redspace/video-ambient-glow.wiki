@@ -168,6 +168,33 @@ The weight given to the new frame when blending with the previous frame. Lower v
 
 **Note**: `blendOld` and `blendNew` should typically sum to 1.0 for best results, though this is not enforced.
 
+### responsiveness
+
+**Type**: `number`  
+**Default**: `undefined`  
+**Range**: `0.0` to `1.0`
+
+A simplified blending control that automatically sets `blendNew = responsiveness` and `blendOld = 1 - responsiveness`. This option is easier to use than manually setting `blendOld` and `blendNew` separately, and ensures they always sum to 1.0.
+
+**When set, `responsiveness` overrides `blendOld` and `blendNew`.**
+
+- Lower values (e.g., `0.1`) = smoother, slower transitions (more weight on previous frames)
+- Higher values (e.g., `0.3`) = faster, more reactive transitions (more weight on new frames)
+- Default internal behavior when not set: `blendOld = 0.85`, `blendNew = 0.15` (equivalent to `responsiveness = 0.15`)
+
+```typescript
+// Smooth, slow transitions (equivalent to blendOld: 0.9, blendNew: 0.1)
+const glow = new AmbientGlow(video, { responsiveness: 0.1 })
+
+// Default smoothness (equivalent to blendOld: 0.85, blendNew: 0.15)
+const glow = new AmbientGlow(video, { responsiveness: 0.15 })
+
+// More reactive transitions (equivalent to blendOld: 0.7, blendNew: 0.3)
+const glow = new AmbientGlow(video, { responsiveness: 0.3 })
+```
+
+**Performance Note**: Using `responsiveness` is recommended for most users as it simplifies the API while maintaining full control over transition smoothness.
+
 ## Preset Configurations
 
 ### Subtle Ambient Effect
@@ -270,10 +297,12 @@ For optimal performance on lower-end devices:
 
 1. **Lower `downscale`** - Biggest performance impact (e.g., 0.04)
 2. **Increase `updateInterval`** - Reduces update frequency (e.g., 1500ms)
-3. **Increase `blendOld`** - Reduces need for frequent updates (e.g., 0.9)
+3. **Lower `responsiveness`** (or increase `blendOld`) - Reduces need for frequent updates (e.g., `responsiveness: 0.1`)
 
 For maximum quality on high-end devices:
 
 1. **Increase `downscale`** - Better color accuracy (e.g., 0.15)
 2. **Decrease `updateInterval`** - More reactive (e.g., 500ms)
-3. **Adjust `blendOld`/`blendNew`** - Based on desired transition speed
+3. **Adjust `responsiveness`** (or `blendOld`/`blendNew`) - Based on desired transition speed
+
+**Performance Tip**: The glow automatically pauses when the video scrolls out of view (using IntersectionObserver), saving CPU when not visible.
