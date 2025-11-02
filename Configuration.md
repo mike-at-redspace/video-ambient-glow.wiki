@@ -277,3 +277,7 @@ For maximum quality on high-end devices:
 1. **Increase `downscale`** - Better color accuracy (e.g., 0.15)
 2. **Decrease `updateInterval`** - More reactive (e.g., 500ms)
 3. **Adjust `blendOld`/`blendNew`** - Based on desired transition speed
+
+---
+
+Made with ❤️ and ☕ by [mike-at-redspace](https://github.com/mike-at-redspace)

@@ -544,3 +544,7 @@ onMounted(() => {
   // videoElement is now in DOM
 })
 ```
+
+---
+
+Made with ❤️ and ☕ by [mike-at-redspace](https://github.com/mike-at-redspace)

@@ -37,12 +37,12 @@ glow.destroy()
 
 ## Documentation
 
-- **[Installation](Installation)** - How to install and set up the library
-- **[API Reference](API-Reference)** - Complete API documentation
-- **[Configuration](Configuration)** - All configuration options explained
-- **[Framework Integration](Framework-Integration)** - React, Vue, Svelte, and Angular examples
-- **[Examples](Examples)** - Usage examples and patterns
-- **[Advanced Usage](Advanced-Usage)** - Performance optimization, error handling, and more
+- **[Installation](/wiki/Installation)** - How to install and set up the library
+- **[API Reference](/wiki/API-Reference)** - Complete API documentation
+- **[Configuration](/wiki/Configuration)** - All configuration options explained
+- **[Framework Integration](/wiki/Framework-Integration)** - React, Vue, Svelte, and Angular examples
+- **[Examples](/wiki/Examples)** - Usage examples and patterns
+- **[Advanced Usage](/wiki/Advanced-Usage)** - Performance optimization, error handling, and more
 
 ## Live Demo
 
@@ -85,3 +85,7 @@ Works in all modern browsers that support:
 ## License
 
 MIT License - See [LICENSE](../LICENSE) file for details.
+
+---
+
+Made with ❤️ and ☕ by [mike-at-redspace](https://github.com/mike-at-redspace)
