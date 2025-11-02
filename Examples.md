@@ -4,6 +4,10 @@ Practical examples and use cases for video-ambient-glow.
 
 ### Minimal Setup
 
+The simplest possible setup - just three lines of code to add ambient glow to any video.
+
+🎬 **[View on CodePen](https://codepen.io/mike-at-redspace/pen/MYKGdMb)**
+
 ```typescript
 import { AmbientGlow } from 'video-ambient-glow'
 
@@ -12,6 +16,8 @@ const glow = new AmbientGlow(video)
 
 video.play()
 ```
+
+This minimal example uses all default settings and requires no configuration. The glow effect automatically starts when the video plays and stops when it pauses.
 
 ### With Default Options
 
@@ -30,6 +36,18 @@ video.addEventListener('loadedmetadata', () => {
   video.play()
 })
 ```
+
+### Basic npm Usage with Background Toggle
+
+A complete working example demonstrating the library with default options and a background toggle feature.
+
+🎬 **[View on CodePen](https://codepen.io/mike-at-redspace/pen/yyeRxVV)**
+
+This example shows:
+
+- **Default options setup** - Initializes the glow effect with standard configuration (blur: 96, opacity: 0.65, brightness: 1.1, saturate: 1.2)
+- **Background toggle** - Includes a button to switch between dark and light page backgrounds, demonstrating how the ambient glow adapts to different page contexts
+- **Complete HTML/CSS/JS setup** - Full working code you can copy and use directly
 
 ## Custom Configurations
 
