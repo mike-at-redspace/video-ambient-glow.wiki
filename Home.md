@@ -37,12 +37,12 @@ glow.destroy()
 
 ## Documentation
 
-- **[Installation](/wiki/Installation)** - How to install and set up the library
-- **[API Reference](/wiki/API-Reference)** - Complete API documentation
-- **[Configuration](/wiki/Configuration)** - All configuration options explained
-- **[Framework Integration](/wiki/Framework-Integration)** - React, Vue, Svelte, and Angular examples
-- **[Examples](/wiki/Examples)** - Usage examples and patterns
-- **[Advanced Usage](/wiki/Advanced-Usage)** - Performance optimization, error handling, and more
+- **[Installation](https://github.com/mike-at-redspace/video-ambient-glow/wiki/Installation)** - How to install and set up the library
+- **[API Reference](https://github.com/mike-at-redspace/video-ambient-glow/wiki/API-Reference)** - Complete API documentation
+- **[Configuration](https://github.com/mike-at-redspace/video-ambient-glow/wiki/Configuration)** - All configuration options explained
+- **[Framework Integration](https://github.com/mike-at-redspace/video-ambient-glow/wiki/Framework-Integration)** - React, Vue, Svelte, and Angular examples
+- **[Examples](https://github.com/mike-at-redspace/video-ambient-glow/wiki/Examples)** - Usage examples and patterns
+- **[Advanced Usage](https://github.com/mike-at-redspace/video-ambient-glow/wiki/Advanced-Usage)** - Performance optimization, error handling, and more
 
 ## Live Demo
 
