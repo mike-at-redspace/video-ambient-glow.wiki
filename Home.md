@@ -85,7 +85,3 @@ Works in all modern browsers that support:
 ## License
 
 MIT License - See [LICENSE](../LICENSE) file for details.
-
----
-
-Made with ❤️ and ☕ by [mike-at-redspace](https://github.com/mike-at-redspace)

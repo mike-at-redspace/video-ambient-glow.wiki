@@ -61,7 +61,3 @@ TypeScript type definitions are included in the package. No additional `@types` 
 ## Next Steps
 
 After installation, check out the [API Reference](API-Reference) to get started, or see [Framework Integration](Framework-Integration) for examples with your favorite framework.
-
----
-
-Made with ❤️ and ☕ by [mike-at-redspace](https://github.com/mike-at-redspace)

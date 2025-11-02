@@ -437,7 +437,3 @@ const video = document.querySelector('video')
 const controller = new GlowController(video)
 video.play()
 ```
-
----
-
-Made with ❤️ and ☕ by [mike-at-redspace](https://github.com/mike-at-redspace)

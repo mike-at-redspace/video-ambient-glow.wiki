@@ -158,7 +158,3 @@ The library handles common errors gracefully:
 - **Missing video element** - Validates that video is in the DOM before creating glow
 
 See [Advanced Usage](Advanced-Usage) for detailed error handling examples.
-
----
-
-Made with ❤️ and ☕ by [mike-at-redspace](https://github.com/mike-at-redspace)
