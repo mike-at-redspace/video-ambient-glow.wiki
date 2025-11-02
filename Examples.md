@@ -16,7 +16,7 @@ import { AmbientGlow } from 'video-ambient-glow'
 import { AmbientGlow } from 'https://cdn.skypack.dev/video-ambient-glow'
 ```
 
-Then check out the complete working example: 🎬 **[View on CodePen](https://codepen.io/mike-at-redspace/pen/yyeRxVV)**
+Then check out the complete working example and play with different backgrounds: 🎬 **[View on CodePen](https://codepen.io/mike-at-redspace/pen/yyeRxVV)**
 
 This example shows:
 
