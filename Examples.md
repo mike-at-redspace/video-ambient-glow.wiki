@@ -1,12 +1,34 @@
 Practical examples and use cases for video-ambient-glow.
 
+## Quick Start Example
+
+### Basic npm Usage with Background Toggle
+
+Get started quickly with this complete working example. It demonstrates the library with default options and includes a background toggle feature.
+
+**Import the library:**
+
+```typescript
+// From npm (recommended)
+import { AmbientGlow } from 'video-ambient-glow'
+
+// Or from CDN
+import { AmbientGlow } from 'https://cdn.skypack.dev/video-ambient-glow'
+```
+
+Then check out the complete working example: 🎬 **[View on CodePen](https://codepen.io/mike-at-redspace/pen/yyeRxVV)**
+
+This example shows:
+
+- **Default options setup** - Initializes the glow effect with standard configuration (blur: 96, opacity: 0.65, brightness: 1.1, saturate: 1.2)
+- **Background toggle** - Includes a button to switch between dark and light page backgrounds, demonstrating how the ambient glow adapts to different page contexts
+- **Complete HTML/CSS/JS setup** - Full working code you can copy and use directly
+
 ## Basic Usage
 
 ### Minimal Setup
 
 The simplest possible setup - just three lines of code to add ambient glow to any video.
-
-🎬 **[View on CodePen](https://codepen.io/mike-at-redspace/pen/MYKGdMb)**
 
 ```typescript
 import { AmbientGlow } from 'video-ambient-glow'
@@ -36,18 +58,6 @@ video.addEventListener('loadedmetadata', () => {
   video.play()
 })
 ```
-
-### Basic npm Usage with Background Toggle
-
-A complete working example demonstrating the library with default options and a background toggle feature.
-
-🎬 **[View on CodePen](https://codepen.io/mike-at-redspace/pen/yyeRxVV)**
-
-This example shows:
-
-- **Default options setup** - Initializes the glow effect with standard configuration (blur: 96, opacity: 0.65, brightness: 1.1, saturate: 1.2)
-- **Background toggle** - Includes a button to switch between dark and light page backgrounds, demonstrating how the ambient glow adapts to different page contexts
-- **Complete HTML/CSS/JS setup** - Full working code you can copy and use directly
 
 ## Custom Configurations
 
