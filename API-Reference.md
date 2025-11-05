@@ -41,9 +41,9 @@ interface GlowOptions {
   saturate?: number // Saturation multiplier (default: 1.2)
   scale?: number // Canvas scale factor (default: 1.08)
   downscale?: number // Frame sampling scale 0.01-0.5 (default: 0.08)
-  updateInterval?: number // Update interval in ms (default: 900)
-  blendOld?: number // Old frame blend weight (default: 0.85, ignored if responsiveness is set)
-  blendNew?: number // New frame blend weight (default: 0.15, ignored if responsiveness is set)
+  updateInterval?: number // Update interval in ms (default: 450)
+  blendOld?: number // @deprecated Use responsiveness instead. Old frame blend weight (default: 0.85, ignored if responsiveness is set)
+  blendNew?: number // @deprecated Use responsiveness instead. New frame blend weight (default: 0.15, ignored if responsiveness is set)
   responsiveness?: number // Simplified blending control 0.0-1.0 (default: undefined). Higher = more responsive. Overrides blendOld/blendNew when set.
 }
 ```

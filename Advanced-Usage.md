@@ -8,7 +8,7 @@ The three main performance parameters are:
 
 1. **`downscale`** - Biggest impact on CPU usage
 2. **`updateInterval`** - Controls update frequency
-3. **`responsiveness`** (or `blendOld`/`blendNew`) - Affects transition smoothness
+3. **`responsiveness`** - Affects transition smoothness (recommended). `blendOld`/`blendNew` are deprecated.
 
 ### Performance Profiles
 
@@ -18,7 +18,7 @@ The three main performance parameters are:
 const glow = new AmbientGlow(video, {
   downscale: 0.04, // Low resolution sampling
   updateInterval: 1500, // Update every 1.5 seconds
-  responsiveness: 0.1, // Very smooth transitions (equivalent to blendOld: 0.9, blendNew: 0.1)
+  responsiveness: 0.1, // Very smooth transitions
   blur: 70 // Slightly reduced blur
 })
 ```
@@ -31,8 +31,8 @@ const glow = new AmbientGlow(video, {
 ```typescript
 const glow = new AmbientGlow(video, {
   downscale: 0.15, // Higher resolution sampling
-  updateInterval: 500, // Update every 500ms
-  responsiveness: 0.3, // More reactive transitions (equivalent to blendOld: 0.7, blendNew: 0.3)
+  updateInterval: 300, // Update every 300ms
+  responsiveness: 0.3, // More reactive transitions
   blur: 120
 })
 ```
@@ -59,7 +59,7 @@ function createAdaptiveGlow(video: HTMLVideoElement) {
     },
     high: {
       downscale: 0.15,
-      updateInterval: 500,
+      updateInterval: 300,
       responsiveness: 0.3, // More reactive transitions for better quality
       blur: 120
     }

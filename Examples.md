@@ -148,7 +148,7 @@ document.getElementById('subtle-btn')?.addEventListener('click', () => {
 const glow = new AmbientGlow(video, {
   downscale: 0.04,
   updateInterval: 1500,
-  responsiveness: 0.1, // Smooth, slow transitions (equivalent to blendOld: 0.9, blendNew: 0.1)
+  responsiveness: 0.1, // Smooth, slow transitions
   blur: 80
 })
 ```
@@ -158,8 +158,8 @@ const glow = new AmbientGlow(video, {
 ```typescript
 const glow = new AmbientGlow(video, {
   downscale: 0.15,
-  updateInterval: 500,
-  responsiveness: 0.3, // More reactive transitions (equivalent to blendOld: 0.7, blendNew: 0.3)
+  updateInterval: 300,
+  responsiveness: 0.3, // More reactive transitions
   blur: 120
 })
 ```
@@ -169,8 +169,8 @@ const glow = new AmbientGlow(video, {
 ```typescript
 const glow = new AmbientGlow(video, {
   downscale: 0.08,
-  updateInterval: 900,
-  responsiveness: 0.15, // Default smoothness (equivalent to blendOld: 0.85, blendNew: 0.15)
+  updateInterval: 450,
+  responsiveness: 0.15, // Default smoothness
   blur: 96
 })
 ```

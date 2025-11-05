@@ -121,7 +121,7 @@ const glow = new AmbientGlow(video, { downscale: 0.15 })
 ### updateInterval
 
 **Type**: `number`  
-**Default**: `900`  
+**Default**: `450`  
 **Range**: Any positive number (in milliseconds)
 
 Controls how frequently the glow updates. Higher values mean less frequent updates (saves CPU, smoother but less reactive), lower values mean more frequent updates (uses more CPU, more reactive).
@@ -133,17 +133,18 @@ Controls how frequently the glow updates. Higher values mean less frequent updat
 const glow = new AmbientGlow(video, { updateInterval: 1500 })
 
 // Default
-const glow = new AmbientGlow(video, { updateInterval: 900 })
+const glow = new AmbientGlow(video, { updateInterval: 450 })
 
 // Update more frequently (more reactive)
-const glow = new AmbientGlow(video, { updateInterval: 500 })
+const glow = new AmbientGlow(video, { updateInterval: 300 })
 ```
 
 ### blendOld
 
 **Type**: `number`  
 **Default**: `0.85`  
-**Range**: `0` to `1`
+**Range**: `0` to `1`  
+**Status**: ⚠️ **Deprecated** - Use `responsiveness` instead. This option will be removed in a future version.
 
 The weight given to the previous frame when blending with the new frame. Higher values create smoother, slower color transitions.
 
@@ -162,7 +163,8 @@ const glow = new AmbientGlow(video, { blendOld: 0.9, blendNew: 0.1 })
 
 **Type**: `number`  
 **Default**: `0.15`  
-**Range**: `0` to `1`
+**Range**: `0` to `1`  
+**Status**: ⚠️ **Deprecated** - Use `responsiveness` instead. This option will be removed in a future version.
 
 The weight given to the new frame when blending with the previous frame. Lower values create smoother transitions, higher values make color changes more immediate.
 
@@ -193,7 +195,7 @@ const glow = new AmbientGlow(video, { responsiveness: 0.15 })
 const glow = new AmbientGlow(video, { responsiveness: 0.3 })
 ```
 
-**Performance Note**: Using `responsiveness` is recommended for most users as it simplifies the API while maintaining full control over transition smoothness.
+**Performance Note**: Using `responsiveness` is recommended for all users as it simplifies the API while maintaining full control over transition smoothness. The `blendOld` and `blendNew` options are deprecated and will be removed in a future version.
 
 ## Preset Configurations
 
@@ -251,8 +253,7 @@ const glow = new AmbientGlow(video, {
 const glow = new AmbientGlow(video, {
   downscale: 0.04,
   updateInterval: 1500,
-  blendOld: 0.9,
-  blendNew: 0.1,
+  responsiveness: 0.1, // Smooth, slow transitions
   blur: 80
 })
 ```
@@ -262,9 +263,8 @@ const glow = new AmbientGlow(video, {
 ```typescript
 const glow = new AmbientGlow(video, {
   downscale: 0.15,
-  updateInterval: 500,
-  blendOld: 0.7,
-  blendNew: 0.3,
+  updateInterval: 300,
+  responsiveness: 0.3, // More reactive transitions
   blur: 120
 })
 ```
@@ -297,12 +297,12 @@ For optimal performance on lower-end devices:
 
 1. **Lower `downscale`** - Biggest performance impact (e.g., 0.04)
 2. **Increase `updateInterval`** - Reduces update frequency (e.g., 1500ms)
-3. **Lower `responsiveness`** (or increase `blendOld`) - Reduces need for frequent updates (e.g., `responsiveness: 0.1`)
+3. **Lower `responsiveness`** - Reduces need for frequent updates (e.g., `responsiveness: 0.1`)
 
 For maximum quality on high-end devices:
 
 1. **Increase `downscale`** - Better color accuracy (e.g., 0.15)
-2. **Decrease `updateInterval`** - More reactive (e.g., 500ms)
-3. **Adjust `responsiveness`** (or `blendOld`/`blendNew`) - Based on desired transition speed
+2. **Decrease `updateInterval`** - More reactive (e.g., 300ms)
+3. **Adjust `responsiveness`** - Based on desired transition speed
 
 **Performance Tip**: The glow automatically pauses when the video scrolls out of view (using IntersectionObserver), saving CPU when not visible.
