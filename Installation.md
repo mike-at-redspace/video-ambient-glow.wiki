@@ -109,7 +109,7 @@ TypeScript type definitions are included in the package. No additional `@types` 
 The package automatically works with all modern bundlers:
 
 - ✅ **Webpack 5+** - Auto-detects ESM/CJS, tree-shaking enabled
-- ✅ **Vite** - Native ESM support with optimal dev/build experience  
+- ✅ **Vite** - Native ESM support with optimal dev/build experience
 - ✅ **Rollup** - Tree-shaking and code-splitting compatible
 - ✅ **Parcel 2+** - Zero configuration, automatic format detection
 - ✅ **esbuild** - Fast builds with ESM support
@@ -124,13 +124,13 @@ The package uses Node.js [conditional exports](https://nodejs.org/api/packages.h
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
-      "browser": "./dist/index.js",      // Browser bundlers
-      "import": "./dist/index.js",       // ESM imports  
-      "require": "./dist/index.cjs",     // CommonJS
-      "default": "./dist/index.js"       // Fallback
+      "browser": "./dist/index.js", // Browser bundlers
+      "import": "./dist/index.js", // ESM imports
+      "require": "./dist/index.cjs", // CommonJS
+      "default": "./dist/index.js" // Fallback
     },
-    "./umd": "./dist/index.umd.js",      // UMD build
-    "./types": "./dist/types.d.ts"       // Direct type access
+    "./umd": "./dist/index.umd.js", // UMD build
+    "./types": "./dist/types.d.ts" // Direct type access
   }
 }
 ```
@@ -138,7 +138,7 @@ The package uses Node.js [conditional exports](https://nodejs.org/api/packages.h
 ## Package Size
 
 - **ESM Build**: ~5.8KB minified, ~2.0KB gzipped
-- **CJS Build**: ~5.9KB minified, ~2.1KB gzipped  
+- **CJS Build**: ~5.9KB minified, ~2.1KB gzipped
 - **UMD Build**: ~6.2KB minified, ~2.2KB gzipped
 - **Zero runtime dependencies**
 - **Tree-shakeable** (`sideEffects: false`)
@@ -149,7 +149,7 @@ The package uses Node.js [conditional exports](https://nodejs.org/api/packages.h
 
 - **Modern browsers** with support for:
   - HTML5 Video API
-  - Canvas 2D Context  
+  - Canvas 2D Context
   - CSS Filters (for blur, brightness, saturation)
   - ES2022 features (or transpiled by your bundler)
 
