@@ -133,7 +133,7 @@ Controls how frequently the glow updates. Higher values mean less frequent updat
 const glow = new AmbientGlow(video, { updateInterval: 1500 })
 
 // Default
-const glow = new AmbientGlow(video, { updateInterval: 450 })
+const glow = new AmbientGlow(video, { updateInterval: 98 })
 
 // Update more frequently (more reactive)
 const glow = new AmbientGlow(video, { updateInterval: 300 })
