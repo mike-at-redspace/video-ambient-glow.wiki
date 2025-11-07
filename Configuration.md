@@ -121,7 +121,7 @@ const glow = new AmbientGlow(video, { downscale: 0.15 })
 ### updateInterval
 
 **Type**: `number`  
-**Default**: `450`  
+**Default**: `98`  
 **Range**: Any positive number (in milliseconds)
 
 Controls how frequently the glow updates. Higher values mean less frequent updates (saves CPU, smoother but less reactive), lower values mean more frequent updates (uses more CPU, more reactive).

@@ -169,7 +169,7 @@ const glow = new AmbientGlow(video, {
 ```typescript
 const glow = new AmbientGlow(video, {
   downscale: 0.08,
-  updateInterval: 450,
+  updateInterval: 98,
   responsiveness: 0.15, // Default smoothness
   blur: 96
 })
