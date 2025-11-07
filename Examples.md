@@ -9,11 +9,18 @@ Get started quickly with this complete working example. It demonstrates the libr
 **Import the library:**
 
 ```typescript
-// From npm (recommended)
+// ES Modules (npm/bundler - recommended)
 import { AmbientGlow } from 'video-ambient-glow'
 
-// Or from CDN
-import { AmbientGlow } from 'https://cdn.skypack.dev/video-ambient-glow'
+// CommonJS (Node.js)
+const { AmbientGlow } = require('video-ambient-glow')
+
+// UMD (script tag - no bundler needed)
+// <script src="https://unpkg.com/video-ambient-glow/dist/index.umd.js"></script>
+// const glow = new VideoAmbientGlow.AmbientGlow(video)
+
+// ES Modules from CDN
+import { AmbientGlow } from 'https://unpkg.com/video-ambient-glow/dist/index.js'
 ```
 
 Then check out the complete working example and play with different backgrounds: 🎬 **[View on CodePen](https://codepen.io/mike-at-redspace/pen/yyeRxVV)**
@@ -40,6 +47,48 @@ video.play()
 ```
 
 This minimal example uses all default settings and requires no configuration. The glow effect automatically starts when the video plays and stops when it pauses.
+
+### No Bundler (UMD) Setup
+
+Perfect for simple HTML pages without build tools:
+
+```html
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Video Ambient Glow - No Bundler</title>
+</head>
+<body>
+  <div style="position: relative; max-width: 800px; margin: 0 auto;">
+    <video 
+      src="your-video.mp4" 
+      controls
+      style="width: 100%; height: auto;">
+    </video>
+  </div>
+
+  <!-- UMD Bundle -->
+  <script src="https://unpkg.com/video-ambient-glow/dist/index.umd.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const video = document.querySelector('video')
+      
+      // Create glow using global VideoAmbientGlow
+      const glow = new VideoAmbientGlow.AmbientGlow(video, {
+        blur: 96,
+        opacity: 0.65,
+        brightness: 1.1,
+        saturate: 1.2
+      })
+
+      video.addEventListener('loadedmetadata', function() {
+        video.play()
+      })
+    })
+  </script>
+</body>
+</html>
+```
 
 ### With Default Options
 
