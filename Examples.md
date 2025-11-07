@@ -55,38 +55,38 @@ Perfect for simple HTML pages without build tools:
 ```html
 <!DOCTYPE html>
 <html>
-<head>
-  <title>Video Ambient Glow - No Bundler</title>
-</head>
-<body>
-  <div style="position: relative; max-width: 800px; margin: 0 auto;">
-    <video 
-      src="your-video.mp4" 
-      controls
-      style="width: 100%; height: auto;">
-    </video>
-  </div>
+  <head>
+    <title>Video Ambient Glow - No Bundler</title>
+  </head>
+  <body>
+    <div style="position: relative; max-width: 800px; margin: 0 auto;">
+      <video
+        src="your-video.mp4"
+        controls
+        style="width: 100%; height: auto;"
+      ></video>
+    </div>
 
-  <!-- UMD Bundle -->
-  <script src="https://unpkg.com/video-ambient-glow/dist/index.umd.js"></script>
-  <script>
-    document.addEventListener('DOMContentLoaded', function() {
-      const video = document.querySelector('video')
-      
-      // Create glow using global VideoAmbientGlow
-      const glow = new VideoAmbientGlow.AmbientGlow(video, {
-        blur: 96,
-        opacity: 0.65,
-        brightness: 1.1,
-        saturate: 1.2
-      })
+    <!-- UMD Bundle -->
+    <script src="https://unpkg.com/video-ambient-glow/dist/index.umd.js"></script>
+    <script>
+      document.addEventListener('DOMContentLoaded', function () {
+        const video = document.querySelector('video')
 
-      video.addEventListener('loadedmetadata', function() {
-        video.play()
+        // Create glow using global VideoAmbientGlow
+        const glow = new VideoAmbientGlow.AmbientGlow(video, {
+          blur: 96,
+          opacity: 0.65,
+          brightness: 1.1,
+          saturate: 1.2
+        })
+
+        video.addEventListener('loadedmetadata', function () {
+          video.play()
+        })
       })
-    })
-  </script>
-</body>
+    </script>
+  </body>
 </html>
 ```
 
